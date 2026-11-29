@@ -61,10 +61,10 @@ export const ProductsPage: React.FC = () => {
   const [description, setDescription] = useState('');
   const [categoryId, setCategoryId] = useState('');
   const [baseUnitId, setBaseUnitId] = useState('');
-  const [costPrice, setCostPrice] = useState<number>(0);
-  const [sellingPrice, setSellingPrice] = useState<number>(0);
-  const [reorderThreshold, setReorderThreshold] = useState<number>(10);
-  const [initialQuantity, setInitialQuantity] = useState<number>(0);
+const [sellingPrice, setSellingPrice] = useState<number | null>(null);
+const [costPrice, setCostPrice] = useState<number | null>(null);
+const [reorderThreshold, setReorderThreshold] = useState<number | null>(null);
+const [initialQuantity, setInitialQuantity] = useState<number | null>(null);
 
   const fetchCatalog = async (p = 0) => {
     setIsLoading(true);
@@ -117,10 +117,10 @@ export const ProductsPage: React.FC = () => {
     setDescription('');
     setCategoryId('');
     setBaseUnitId(units.length > 0 ? units[0].id : '');
-    setCostPrice(0);
-    setSellingPrice(0);
-    setReorderThreshold(10);
-    setInitialQuantity(0);
+    setCostPrice(null);
+    setSellingPrice(null);
+    setReorderThreshold(null);
+    setInitialQuantity(null);
     setFormError(null);
     setIsModalOpen(true);
   };
@@ -163,9 +163,9 @@ export const ProductsPage: React.FC = () => {
           description: description.trim() || undefined,
           categoryId: categoryId || undefined,
           baseUnitId,
-          costPrice,
-          sellingPrice,
-          reorderThreshold,
+          costPrice: costPrice ?? 0,
+      sellingPrice: sellingPrice ?? 0,
+      reorderThreshold: reorderThreshold ?? 10,
         };
         await shopApi.updateProduct(editingId, updateDto);
       } else {
@@ -175,10 +175,13 @@ export const ProductsPage: React.FC = () => {
           description: description.trim() || undefined,
           categoryId: categoryId || undefined,
           baseUnitId,
-          costPrice,
-          sellingPrice,
-          reorderThreshold,
-          initialQuantity: initialQuantity > 0 ? initialQuantity : undefined,
+          costPrice: costPrice ?? 0,
+      sellingPrice: sellingPrice ?? 0,
+      reorderThreshold: reorderThreshold ?? 10,
+      initialQuantity:
+        initialQuantity !== null && initialQuantity > 0
+          ? initialQuantity
+          : undefined,
         };
         await shopApi.createProduct(createDto);
       }
@@ -589,19 +592,27 @@ export const ProductsPage: React.FC = () => {
                   {t.products.sellingPrice} * {isEditing && !canManagePrices && <span style={{ fontSize: '11px', color: 'var(--amber)' }}>({language === 'am' ? 'የባለቤት ብቻ' : 'Owner only'})</span>}
                 </label>
                 <input
-                  type="number"
-                  step="0.01"
-                  min="0"
-                  disabled={isEditing && !canManagePrices}
-                  className="form-input"
-                  style={{
-                    backgroundColor: isEditing && !canManagePrices ? 'var(--surface-sunken, #f8fafc)' : undefined,
-                    cursor: isEditing && !canManagePrices ? 'not-allowed' : undefined,
-                  }}
-                  value={sellingPrice}
-                  onChange={(e) => setSellingPrice(parseFloat(e.target.value) || 0)}
-                  required
-                />
+  type="number"
+  step="0.01"
+  placeholder="0"
+  disabled={isEditing && !canManagePrices}
+  className="form-input"
+  style={{
+    backgroundColor: isEditing && !canManagePrices
+      ? 'var(--surface-sunken, #f8fafc)'
+      : undefined,
+    cursor: isEditing && !canManagePrices
+      ? 'not-allowed'
+      : undefined,
+  }}
+  value={sellingPrice ?? ""}
+  onChange={(e) =>
+    setSellingPrice(
+      e.target.value === "" ? null : e.target.valueAsNumber
+    )
+  }
+  required
+/>
                 {isEditing && !canManagePrices && (
                   <span className="form-hint" style={{ color: 'var(--muted)' }}>
                     {language === 'am' ? 'የመሸጫ ዋጋ የመቀየር ስልጣን ያለው የሱቁ ባለቤት ብቻ ነው።' : 'Only the shop owner is authorized to modify selling prices.'}
@@ -612,25 +623,33 @@ export const ProductsPage: React.FC = () => {
               <div className="form-group">
                 <label className="form-label">{language === 'am' ? 'የመጀመሪያ የግዢ ዋጋ' : 'Initial Cost Price'}</label>
                 <input
-                  type="number"
-                  step="0.01"
-                  min="0"
-                  className="form-input"
-                  value={costPrice}
-                  onChange={(e) => setCostPrice(parseFloat(e.target.value) || 0)}
-                />
+  type="number"
+  step="0.01"
+  placeholder="0"
+  className="form-input"
+  value={costPrice ?? ""}
+  onChange={(e) =>
+    setCostPrice(
+      e.target.value === "" ? null : e.target.valueAsNumber
+    )
+  }
+/>
               </div>
 
               <div className="form-group">
                 <label className="form-label">{language === 'am' ? 'የማስጠንቀቂያ ጣሪያ' : 'Reorder Threshold'}</label>
                 <input
-                  type="number"
-                  step="1"
-                  min="0"
-                  className="form-input"
-                  value={reorderThreshold}
-                  onChange={(e) => setReorderThreshold(parseFloat(e.target.value) || 0)}
-                />
+  type="number"
+  step="1"
+  placeholder="0"
+  className="form-input"
+  value={reorderThreshold ?? ""}
+  onChange={(e) =>
+    setReorderThreshold(
+      e.target.value === "" ? null : e.target.valueAsNumber
+    )
+  }
+/>
                 <span className="form-hint">{language === 'am' ? 'ክምችቱ ከዚህ በታች ሲሆን ማስጠንቀቂያ ይሰጣል' : 'Alerts when stock drops to or below'}</span>
               </div>
             </div>
@@ -639,13 +658,17 @@ export const ProductsPage: React.FC = () => {
               <div className="form-group">
                 <label className="form-label">{language === 'am' ? 'በእጅ ላይ ያለ የመጀመሪያ ብዛት (አማራጭ)' : 'Initial Quantity on Hand (Optional)'}</label>
                 <input
-                  type="number"
-                  step="1"
-                  min="0"
-                  className="form-input"
-                  value={initialQuantity}
-                  onChange={(e) => setInitialQuantity(parseFloat(e.target.value) || 0)}
-                />
+  type="number"
+  step="1"
+  placeholder="0"
+  className="form-input"
+  value={initialQuantity ?? ""}
+  onChange={(e) =>
+    setInitialQuantity(
+      e.target.value === "" ? null : e.target.valueAsNumber
+    )
+  }
+/>
                 <span className="form-hint">{language === 'am' ? 'የመክፈቻ ክምችት ሚዛን እንደ መጀመሪያ ገቢ ይመዘገባል' : 'Opening stock balance recorded as an initial receipt'}</span>
               </div>
             )}
