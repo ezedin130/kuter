@@ -90,7 +90,7 @@ export const ShopSidebar: React.FC<ShopSidebarProps> = ({ currentTab, onSelectTa
           <div className="sidebar-logo-mark">K</div>
           <div>
             <div className="sidebar-brand-name">
-              {language === 'am' ? 'ኩተር ሱቅ' : 'Kuter Shop'}
+              {language === 'am' ? 'ቁጠር ሱቅ' : 'Kuter Shop'}
             </div>
           </div>
         </div>
