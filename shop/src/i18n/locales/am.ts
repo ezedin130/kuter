@@ -22,7 +22,7 @@ export const am: TranslationDictionary = {
     status: 'ሁኔታ',
     all: 'ሁሉም',
     active: 'ንቁ',
-    inactive: 'ቦዝኗል',
+    inactive: 'በስራ ላይ የሌለ',
     print: 'አትም',
     details: 'ዝርዝሮች',
     view: 'ተመልከት',
