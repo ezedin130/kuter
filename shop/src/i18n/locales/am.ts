@@ -42,7 +42,7 @@ export const am: TranslationDictionary = {
     optional: 'አማራጭ',
     currencySymbol: 'ብር',
     signOut: 'ውጣ',
-    loadingPortal: 'የኩተር ሱቅ ፖርታል በመጫን ላይ...',
+    loadingPortal: 'የቁጠር ሱቅ ፖርታል በመጫን ላይ...',
   },
   nav: {
     overview: 'አጠቃላይ እይታ',
@@ -82,8 +82,8 @@ export const am: TranslationDictionary = {
     roleStaff: 'ሰራተኛ',
   },
   login: {
-    title: 'ኩተር የሱቅ ፖርታል',
-    subtitle: 'የህንጻ መሳሪያዎች እና እቃዎች አስተዳደር',
+    title: 'ቁጠር የሱቅ ፖርታል',
+    subtitle: 'እቃዎች አስተዳደር',
     workEmail: 'የስራ ኢሜይል አድራሻ',
     password: 'የይለፍ ቃል',
     signIn: 'ወደ ሱቅ ግባ',
@@ -125,7 +125,7 @@ export const am: TranslationDictionary = {
   },
   pos: {
     title: 'የሽያጭ መመዝገቢያ (POS)',
-    subtitle: 'የህንጻ እቃዎችን ይምረጡ፣ የመለኪያ ቅያሪዎችን ይጠቀሙ እና ደረሰኝ ያትሙ።',
+    subtitle: 'እቃዎችን ይምረጡ፣ የመለኪያ ቅያሪዎችን ይጠቀሙ እና ደረሰኝ ያትሙ።',
     searchProduct: 'እቃዎችን በስም፣ በመለያ ቁጥር ወይም በባርኮድ ፈልግ...',
     selectCategory: 'ምድብ',
     allCategories: 'ሁሉም ምድቦች',
@@ -184,7 +184,7 @@ export const am: TranslationDictionary = {
   },
   categories: {
     title: 'የምርት ምድቦች',
-    subtitle: 'የህንጻ እቃዎችን በተመደቡ ዘርፎችና ክፍሎች ያደራጁ።',
+    subtitle: 'እቃዎችን በተመደቡ ዘርፎችና ክፍሎች ያደራጁ።',
     addCategory: 'ምድብ ጨምር',
     name: 'የምድብ ስም',
     code: 'የምድብ ኮድ',
