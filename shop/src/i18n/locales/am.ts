@@ -287,7 +287,7 @@ export const am: TranslationDictionary = {
     COMPLETED: 'ተጠናቋል',
     VOIDED: 'ተሰርዟል',
     ACTIVE: 'ንቁ',
-    INACTIVE: 'ቦዝኗል',
+    INACTIVE: 'በስራ ላይ የሌለ',
     SUSPENDED: 'የታገደ',
     PENDING: 'በመጠባበቅ ላይ',
     APPROVED: 'የፀደቀ',
