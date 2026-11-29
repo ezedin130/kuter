@@ -285,7 +285,6 @@ export const ReceiveStockPage: React.FC = () => {
               className={`btn ${activeView === 'form' ? 'btn-primary' : 'btn-secondary'}`}
               onClick={() => setActiveView('form')}
             >
-              <Plus size={16} />
               <span>{language === 'am' ? 'አዲስ ገቢ መዝግብ' : 'New Stock Receiving'}</span>
             </button>
             <button
