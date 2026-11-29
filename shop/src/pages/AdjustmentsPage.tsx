@@ -295,7 +295,6 @@ export const AdjustmentsPage: React.FC = () => {
               className={`btn ${activeView === 'form' ? 'btn-primary' : 'btn-secondary'}`}
               onClick={() => setActiveView('form')}
             >
-              <Plus size={16} />
               <span>{t.adjustments.newAdjustment}</span>
             </button>
             <button
