@@ -201,7 +201,7 @@ export const en: TranslationDictionary = {
     invoiceNumber: 'Invoice / Delivery Note #',
     receivedDate: 'Received Date',
     items: 'Delivery Items',
-    addLineItem: 'Add Delivery Item',
+    addLineItem: 'Add Delivered Item',
     selectProduct: 'Select Product',
     quantityReceived: 'Quantity Received',
     unitCost: 'Unit Cost (Br)',
