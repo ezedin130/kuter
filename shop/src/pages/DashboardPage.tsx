@@ -214,7 +214,7 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({ onNavigate }) => {
                 <div className="dashboard-action-text">
                   <span className="dashboard-action-title">{t('dashboard.recordSale')}</span>
                   <span className="dashboard-action-desc">
-                    {language === 'am' ? 'የህንጻ እቃዎችን ፈጣን ሽያጭ መመዝገቢያ' : 'Sell building materials & generate receipt'}
+                    {language === 'am' ? 'እቃዎችን ፈጣን ሽያጭ መመዝገቢያ' : 'Sell building materials & generate receipt'}
                   </span>
                 </div>
               </div>
@@ -277,7 +277,7 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({ onNavigate }) => {
                 <div className="dashboard-action-text">
                   <span className="dashboard-action-title">{t('products.addProduct')}</span>
                   <span className="dashboard-action-desc">
-                    {language === 'am' ? 'አዳዲስ የህንጻ እቃዎችን ወደ ካታሎግ መጨመሪያ' : 'Define new inventory items & dual-UOM conversions'}
+                    {language === 'am' ? 'አዳዲስ እቃዎችን ወደ ካታሎግ መጨመሪያ' : 'Define new inventory items & dual-UOM conversions'}
                   </span>
                 </div>
               </div>
